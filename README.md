@@ -10,7 +10,7 @@ Carrier Tycoon is a single-player, offline-capable business game for mobile and 
 
 Start immediately as Ember Wireless, or open **Settings → New game** to pick a name, home market, difficulty, guided start and optional Pirate Edition. The clock starts paused. Play closes a month every three seconds. The fastest speed closes a year in three seconds. Switching tabs, opening decisions or hiding the browser pauses the clock.
 
-1. **Overview** shows your opening monthly run rate, then your latest results. Tap cash to inspect costs and borrow. The chart toggles between recent history and a twelve-month estimate with current rivals and no new events. Tap the trophy for 23 achievements.
+1. **Overview** shows your opening monthly run rate, then your latest results. Tap cash to inspect costs and borrow. The chart toggles between recent history and a twelve-month estimate with current rivals and no new events. Tap the trophy for 25 achievements.
 2. **Network** lets you add sites for coverage and capacity. Above 85% load, reliability starts to suffer. A license buys finite local spectrum. Each radio uses a compatible channel across all sites. Upgrades unlock equipment tiers.
 3. **Customers** sets prices, subsidies, prepaid service, advertising and roaming. Stock phones that match local radios and bands. A shortage damages sales. In Pirate Edition, visit fraud prevention early.
 4. **Market** compares the four rival strategies and tracks mergers. Choose Wholesale under Customers, then approach an eligible rival to sell access.
@@ -19,6 +19,8 @@ Start immediately as Ember Wireless, or open **Settings → New game** to pick a
 Cash purchases are immediate. Monthly profit excludes capital purchases. Market profit excludes central expenses. Interest costs 0.75% a month. Finish a month below −$250,000 and creditors take over. You can also sell voluntarily or play without an end date. A national carrier operates in at least nine of twelve markets.
 
 Dates and bands draw on North American history. Regions, carrier economics, devices, capacity units, vendor deadlines and auctions are game abstractions. Rivals maintain one flagship technology per market and keep licenses when migrating. “The Last 1x Standing” counts the simulated roster.
+
+**Preservation challenges in 1.1** · If It Ain't Broke requires zero layer retirements before January 2035, including duplicate channels. Earlier saves qualify unless the founding AMPS layer is gone or the saved news records a retirement. The Smithsonian Has Called checks all seven families in a single market each monthly close. Either cdmaOne revision, any EV-DO revision and either 5G architecture count. Check the trophy panel for missing families.
 
 ## Build and run
 

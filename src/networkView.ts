@@ -105,7 +105,15 @@ function manager(ui: UI, m: Market) {
     const q = quote(s, m, order);
     if (!q) return "";
     const b = stats(s, q.next);
-    const change = `${money(q.price)} upfront. Network cost ${money(a.cost)} → ${money(b.cost)}/mo. Coverage ${pct(a.coverage)} → ${pct(b.coverage)}. Voice lines ${num(a.voice)} → ${num(b.voice)}. Data units ${num(a.data)} → ${num(b.data)}. Utilization ${pct(a.util)} → ${pct(b.util)}.`;
+    const warning =
+      order.type === "retire" &&
+      !s.streaks?.retired &&
+      !s.achievements.includes("unbroken")
+        ? "Retiring this layer ends your chance at If It Ain't Broke for this run. "
+        : "";
+    const change =
+      warning +
+      `${money(q.price)} upfront. Network cost ${money(a.cost)} → ${money(b.cost)}/mo. Coverage ${pct(a.coverage)} → ${pct(b.coverage)}. Voice lines ${num(a.voice)} → ${num(b.voice)}. Data units ${num(a.data)} → ${num(b.data)}. Utilization ${pct(a.util)} → ${pct(b.util)}.`;
     return btn(
       label + " · " + money(q.price),
       () =>

@@ -24,6 +24,7 @@ export function newGame(
 ): State {
   const s: State = {
     version: 2,
+    streaks: { retired: 0 },
     seed,
     month: 0,
     name,

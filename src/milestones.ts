@@ -34,7 +34,43 @@ export function wimax(s: State) {
       m.profit > 0 && m.subs > 0 && m.layers.some((l) => l.tech === "wimax"),
   ).length;
 }
+const exhibits: Record<string, string[]> = {
+  AMPS: ["amps"],
+  cdmaOne: ["a", "b"],
+  CDMA2000: ["x", "adv"],
+  "EV-DO": ["do", "revA", "revB"],
+  WiMAX: ["wimax"],
+  LTE: ["lte"],
+  "5G": ["nsa", "sa"],
+};
+export function collection(s: State) {
+  return s.markets
+    .filter((m) => m.sites > 0)
+    .map((m) => {
+      const missing = Object.entries(exhibits)
+        .filter(([, ids]) => !m.layers.some((l) => ids.includes(l.tech)))
+        .map(([name]) => name);
+      return {
+        name: m.name,
+        missing,
+        count: Object.keys(exhibits).length - missing.length,
+      };
+    })
+    .sort((a, b) => b.count - a.count)[0];
+}
 export const specials = [
+  {
+    id: "unbroken",
+    name: "If It Ain't Broke",
+    goal: "Reach January 2035 without retiring a single network layer in any market.",
+    earned: (s: State) => year(s) >= 2035 && !s.streaks?.retired,
+  },
+  {
+    id: "smithsonian",
+    name: "The Smithsonian Has Called",
+    goal: "Run AMPS, cdmaOne, CDMA2000, EV-DO, WiMAX, LTE and 5G together in one market at month-end.",
+    earned: (s: State) => collection(s).missing.length === 0,
+  },
   {
     id: "reports",
     name: "Reports of My Death Were Greatly Exaggerated",
@@ -86,6 +122,11 @@ export const specials = [
 export function progress(s: State, id: string) {
   const c = s.streaks ?? {};
   const goals: Record<string, [number, number, string]> = {
+    smithsonian: [
+      collection(s).count,
+      Object.keys(exhibits).length,
+      "families in " + collection(s).name,
+    ],
     reports: [c.cdma2030 || 0, 12, "months in 2030"],
     unlimited: [c.unlimited || 0, 120, "months"],
     wimax: [wimax(s), 9, "profitable markets"],
@@ -97,6 +138,8 @@ export function progress(s: State, id: string) {
       "markets",
     ],
   };
+  if (!c.retired)
+    goals.unbroken = [Math.min(s.month, 480), 480, "months without retirement"];
   if (s.pirate) goals.flag = [s.month, 120, "months"];
   return goals[id];
 }

@@ -686,6 +686,7 @@ export function quote(s: State, m: Market, order: Order) {
 export function invest(s: State, m: Market, order: Order) {
   const q = quote(s, m, order);
   if (!q || q.price > s.cash || !s.markets.includes(m)) return false;
+  if (order.type === "retire") (s.streaks ??= {}).retired = 1;
   Object.assign(m, q.next);
   s.cash -= q.price;
   news(

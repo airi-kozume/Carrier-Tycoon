@@ -79,7 +79,7 @@ export function load(raw: string): State {
       ([k, n]) => Object.hasOwn(bands, k) && Number.isFinite(n) && n >= 0,
     );
 
-  const { markets, rivals, ...rest } = model;
+  const { markets, rivals, streaks: defaults, ...rest } = model;
   shape(s, rest);
   check(
     s.markets.length === markets.length &&
@@ -120,5 +120,12 @@ export function load(raw: string): State {
     s.pending = "";
     delete s.pendingSince;
   }
+  // Earlier builds only retained the latest 80 headlines. Preserve eligibility
+  // unless an actual retirement or a missing founding AMPS layer proves otherwise.
+  const streaks = (s.streaks ??= {});
+  streaks.retired ??= Number(
+    !s.markets[0].layers.some((l) => l.tech === "amps") ||
+      s.news.some((n) => n.icon === "tower" && n.title.includes(" • Retire ")),
+  );
   return s;
 }

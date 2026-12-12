@@ -87,6 +87,12 @@ try {
     await click("Confirm");
     await click("Overview");
     await click("Achievements");
+    for (const title of ["If It Ain't Broke", "The Smithsonian Has Called"])
+      assert.equal(
+        await dialog.getByRole("heading", { name: title }).count(),
+        1,
+      );
+    assert.match(await dialog.innerText(), /Still needed/);
     await capture("h");
     await click("Close");
     await click("Settings");

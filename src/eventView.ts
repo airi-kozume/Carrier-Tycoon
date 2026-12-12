@@ -1,4 +1,4 @@
-import { progress } from "./milestones.js";
+import { collection, progress } from "./milestones.js";
 // SPDX-License-Identifier: GPL-3.0-or-later
 import { icon, type UI } from "./ui.js";
 import {
@@ -18,10 +18,14 @@ export function eventView(ui: UI) {
       .map((a) => {
         const won = status(a.id);
         const target = progress(s, a.id);
+        const out = a.id === "unbroken" && !!s.streaks?.retired;
+        const missing = a.id === "smithsonian" ? collection(s).missing : [];
         return `<section class="card">
-        <div class="row"><h3>${a.name}</h3><span style="white-space:nowrap" class="${won ? "good" : "muted"}">${won ? "Earned" : "Locked"} ${icon(won ? "check" : "award")}</span></div>
+        <div class="row"><h3>${a.name}</h3><span style="white-space:nowrap" class="${won ? "good" : "muted"}">${won ? "Earned" : out ? "Missed" : "Locked"} ${icon(won ? "check" : "award")}</span></div>
         <p class="muted">${a.goal}</p>
         ${!won && target ? `<div class="small">${target[0]} / ${target[1]} ${target[2]}</div><div class="bar"><i style="width:${Math.min(100, (100 * target[0]) / target[1])}%"></i></div>` : ""}
+      ${!won && missing.length ? '<p class="small">Still needed · ' + missing.join(", ") + "</p>" : ""}
+      ${!won && out ? '<p class="small">A layer was retired during this run.</p>' : ""}
       </section>`;
       });
     return (

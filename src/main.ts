@@ -146,7 +146,7 @@ function settings() {
    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
  })}
  <label class="import">Import save<input id="file" type="file" accept=".json,application/json"></label></div>
- <p>${protect ? "Autosave disabled." : "Progress saves automatically in this browser."} Export before changing devices or clearing site data.</p><small>Carrier Tycoon 1.0 · GPL-3.0-or-later</small>${document.getElementById("portable") ? "" : '<a href="./source.tar.gz" download>Download source code</a>'}</div>`;
+ <p>${protect ? "Autosave disabled." : "Progress saves automatically in this browser."} Export before changing devices or clearing site data.</p><small>Carrier Tycoon 1.1 · GPL-3.0-or-later</small>${document.getElementById("portable") ? "" : '<a href="./source.tar.gz" download>Download source code</a>'}</div>`;
 }
 function start() {
   return `<h2>New game</h2><p>January 1995 · AMPS service</p>
