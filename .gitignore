@@ -1,0 +1,6 @@
+node_modules/
+dist/
+lib/
+Carrier-Tycoon.html
+*.log
+.DS_Store

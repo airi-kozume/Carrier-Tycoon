@@ -1,0 +1,20 @@
+{
+  "name": "carrier-tycoon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "tsc && node build.mjs",
+    "test": "tsc && node --test tests/*.test.mjs",
+    "serve": "node serve.mjs",
+    "mobile": "node tests/mobile.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  }
+}
