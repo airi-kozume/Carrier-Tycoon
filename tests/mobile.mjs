@@ -34,6 +34,10 @@ try {
     ["12×", 250, "Apr"],
   ]) {
     await tap(speed);
+    await tap("Manage network");
+    await nav.clock.runFor(5000);
+    await tap("Close");
+    await selected(speed);
     await nav.clock.runFor(ms - 1);
     for (const tab of [
       "Customers",
@@ -52,13 +56,26 @@ try {
     );
   }
   await tap("Manage network");
+  await nav.getByRole("button", { name: /Build 3 sites/ }).click();
+  await tap("Cancel");
   await nav.clock.runFor(4000);
+  await nav.getByRole("button", { name: /Build 3 sites/ }).click();
+  await tap("Confirm");
+  await selected("12×");
+  await nav.clock.runFor(250);
+  assert.ok(await nav.getByRole("dialog").isVisible());
+  await nav.clock.runFor(4000);
+  await nav.keyboard.press("Escape");
+  await selected("12×");
+  await tap("Pause");
+  await tap("Manage network");
   await tap("Close");
+  await nav.clock.runFor(4000);
   await selected("Pause");
-  assert.equal(await nav.getByText("Apr 1995", { exact: true }).count(), 1);
+  assert.equal(await nav.getByText("May 1995", { exact: true }).count(), 1);
   await nav.close();
   console.log(
-    "Tab navigation preserves pause, speed and elapsed time. Decisions still pause.",
+    "Tab navigation preserves pause, speed and elapsed time. Dialog resume, nested confirmation, event dismissal and manual pause passed.",
   );
   for (const [width, height] of [
     [390, 844],
@@ -128,6 +145,7 @@ try {
     await check();
     await dialog.getByRole("button").last().click();
     await click("Confirm");
+    await click("Pause");
     await click("Network");
     await click("Manage network");
     await click("Deploy radios");

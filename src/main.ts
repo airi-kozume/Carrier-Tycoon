@@ -17,6 +17,7 @@ const tabs = ["Overview", "Network", "Customers", "Market", "Research"];
 let s = newGame(crypto.getRandomValues(new Uint32Array(1))[0]),
   tab = tabs[0],
   sheet = "",
+  selectedSpeed = 0,
   speed = 0,
   clock = 0,
   toastTimer = 0,
@@ -51,9 +52,13 @@ function save() {
 }
 const btn: UI["btn"] = (label, fn, cls = "", disabled = false) =>
   `<button class="${cls}" data-action="${actions.push(fn) - 1}" ${disabled ? "disabled" : ""}>${label}</button>`;
-function play(rate: number) {
+// Dialogs suspend the timer without changing the player's speed selection.
+function syncClock() {
+  const rate =
+    sheet || question || document.hidden || s.end ? 0 : selectedSpeed;
+  if (speed === rate) return;
   clearInterval(clock);
-  speed = s.end ? 0 : rate;
+  speed = rate;
   if (speed)
     clock = window.setInterval(() => {
       const pending = s.pending,
@@ -63,7 +68,7 @@ function play(rate: number) {
         open("end");
       } else if (s.pending && !pending) {
         open("event");
-      } else if (s.cash < 0 || s.tutorial === 1) play(0);
+      } else if (s.cash < 0 || s.tutorial === 1) selectedSpeed = 0;
       else if (s.achievements.length > medals)
         toast(
           s.news.find((n) => n.title.startsWith("Achievement"))?.title ||
@@ -74,7 +79,6 @@ function play(rate: number) {
 }
 function open(name: string) {
   $("toast").textContent = "";
-  play(0);
   sheet = name;
   question = null;
   modal.scrollTop = 0;
@@ -94,11 +98,11 @@ function go(name: string) {
   window.scrollTo(0, 0);
 }
 function confirm(title: string, body: string, fn: () => void) {
-  play(0);
   question = { title, body, fn };
   modal.scrollTop = 0;
 }
 function reset(next: State) {
+  selectedSpeed = 0;
   s = next;
   protect = false;
   tab = tabs[0];
@@ -115,7 +119,7 @@ function header() {
  ${btn(icon("cash") + "<span>Cash<b>" + short(s.cash) + "</b></span>", () => open("finance"), "plain")}
  ${btn(icon("users") + "<span>Subscribers<b>" + (total(s) > 999999 ? short(total(s), false) : num(total(s))) + "</b></span>", () => open("growth"), "plain")}
  <div>${icon("calendar")}<span>Date<b>${date(s.month)}</b></span></div></div>
- <div class="time">${["pause", "play", "fast", "max"].map((n, i) => btn(i === 3 ? "12×" : only(n, ["Pause", "Play", "Fast forward"][i]), () => play(i), "plain " + (speed === i ? "active" : ""), !!s.end)).join("")}</div>
+ <div class="time">${["pause", "play", "fast", "max"].map((n, i) => btn(i === 3 ? "12×" : only(n, ["Pause", "Play", "Fast forward"][i]), () => (selectedSpeed = i), "plain " + (speed === i ? "active" : ""), !!s.end)).join("")}</div>
  <div class="settings">${btn(only("bell", "Notifications") + (s.pending ? "<i>1</i>" : ""), () => open(s.pending ? "event" : "news"), "plain")}${btn(only("settings", "Settings"), () => open("settings"), "plain")}</div>
  </div></header>`;
 }
@@ -145,7 +149,7 @@ function settings() {
    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
  })}
  <label class="import">Import save<input id="file" type="file" accept=".json,application/json"></label></div>
- <p>${protect ? "Autosave disabled." : "Progress saves automatically in this browser."} Export before changing devices or clearing site data.</p><small>Carrier Tycoon 1.1.1 · GPL-3.0-or-later</small>${document.getElementById("portable") ? "" : '<a href="./source.tar.gz" download>Download source code</a>'}</div>`;
+ <p>${protect ? "Autosave disabled." : "Progress saves automatically in this browser."} Export before changing devices or clearing site data.</p><small>Carrier Tycoon 1.1.2 · GPL-3.0-or-later</small>${document.getElementById("portable") ? "" : '<a href="./source.tar.gz" download>Download source code</a>'}</div>`;
 }
 function start() {
   return `<h2>New game</h2><p>January 1995 · AMPS service</p>
@@ -208,7 +212,7 @@ function body(ui: UI): string {
     case "growth":
       return `<h2>Subscribers</h2><div class="card stack"><h3>${num(total(s))} active lines</h3><div class="row">New lines <b class="good">+${num(r.adds)}</b></div><div class="row">Churn <b class="bad">−${num(r.lost)}</b></div><div class="row">Satisfaction <b>${r.satisfaction}%</b></div></div><p>Device choice, price, coverage and service reliability drive retention. Congested sites, fraud and empty shelves cost you customers every month.</p>${btn("Manage customers", () => go("Customers"), "primary wide")}`;
     case "guide":
-      return `<h2>How to play</h2><p>Press play to settle one month every three seconds. Double arrows run faster. At 12×, a year lasts about three seconds. Switching game tabs keeps your speed. Opening a panel or leaving the game pauses time.</p><h3>Keep calls flowing</h3><p>Build sites before peak utilization reaches 85%. Research digital voice, then deploy a radio in free spectrum. Layer data on top. Check handset compatibility before retiring voice service.</p><h3>Stay profitable</h3><p>Tap cash for loans and expenses. Check your handset shelf each year. Grow in new markets when your core business funds construction. Aim for nationwide service in nine markets or play indefinitely as a specialist.</p>${btn(
+      return `<h2>How to play</h2><p>Press play to settle one month every three seconds. Double arrows run faster. At 12×, a year lasts about three seconds. Switching game tabs keeps your speed. Panels pause the clock until you close them. A manual pause or leaving the game keeps it paused.</p><h3>Keep calls flowing</h3><p>Build sites before peak utilization reaches 85%. Research digital voice, then deploy a radio in free spectrum. Layer data on top. Check handset compatibility before retiring voice service.</p><h3>Stay profitable</h3><p>Tap cash for loans and expenses. Check your handset shelf each year. Grow in new markets when your core business funds construction. Aim for nationwide service in nine markets or play indefinitely as a specialist.</p>${btn(
         "Start tutorial",
         () => {
           s.tutorial = 1;
@@ -260,6 +264,7 @@ function tutorial() {
   );
 }
 function render() {
+  syncClock();
   if (s.end && sheet === "finance") sheet = "end";
   actions = [];
   const ui: UI = { s, tab, sheet: "", btn, open, close, confirm, toast };
@@ -354,7 +359,7 @@ modal.oncancel = (e) => {
 };
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
-    play(0);
+    selectedSpeed = 0;
     if (!modal.open) render();
   }
 });
