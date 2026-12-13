@@ -1,5 +1,7 @@
 # Carrier Tycoon
 
+[Download the latest release](https://github.com/airi-kozume/Carrier-Tycoon/releases/latest) · Choose the HTML file to play offline or the web ZIP to self-host.
+
 ![Pixel skyline with a red and white cellular tower](public/skyline.svg)
 
 It’s January 1995. Your first analog customers are on the air. Will you build national coverage, sell roaming on rural routes, or keep a regional CDMA network running long after the last supplier quits?
@@ -41,12 +43,8 @@ Visit **http://localhost:3000/**. Set PORT to change the port. Rebuild after edi
 
 Upload the entire **dist/** folder to any static host. Keep filenames and relative paths intact. A subdirectory such as /carrier-tycoon/ works. Keep source.tar.gz available alongside the compiled game when redistributing it.
 
-With GitHub CLI authenticated, run the following from a local Git checkout with a main branch and no existing remote.
+## GitHub releases
 
-```sh
-gh repo create carrier-tycoon --public --source=. --remote=origin --push
-```
-
-Select **Settings → Pages → Build and deployment → GitHub Actions** in the new repository. Run **Test, build and publish** manually if the initial deployment started before Pages was enabled. Pull requests run the tests and production build. Once Pages is enabled, pushes to main also deploy. The portable game and corresponding source are available as a workflow artifact.
+Pull requests and pushes to main run the simulation tests, production build and mobile browser suite. To publish a release, update the package version and lockfile, add release notes in `releases/vX.Y.Z.md`, then push a matching `vX.Y.Z` tag. The workflow publishes the tested offline HTML, static web ZIP and SHA-256 checksums on GitHub Releases.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).

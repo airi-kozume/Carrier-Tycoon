@@ -24,6 +24,7 @@ execFileSync("tar", [
   "-czf",
   "dist/source.tar.gz",
   ".github",
+  "releases",
   ".gitignore",
   "public",
   "src",
