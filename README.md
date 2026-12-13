@@ -8,7 +8,7 @@ Carrier Tycoon is a single-player, offline-capable business game for mobile and 
 
 ## Your first year
 
-Start immediately as Ember Wireless, or open **Settings → New game** to pick a name, home market, difficulty, guided start and optional Pirate Edition. The clock starts paused. Play closes a month every three seconds. The fastest speed closes a year in three seconds. Switching tabs, opening decisions or hiding the browser pauses the clock.
+Start immediately as Ember Wireless, or open **Settings → New game** to pick a name, home market, difficulty, guided start and optional Pirate Edition. The clock starts paused. Play closes a month every three seconds. The fastest speed closes a year in three seconds. Switching between game tabs preserves your speed and progress through the month. Opening a panel or hiding the browser pauses the clock.
 
 1. **Overview** shows your opening monthly run rate, then your latest results. Tap cash to inspect costs and borrow. The chart toggles between recent history and a twelve-month estimate with current rivals and no new events. Tap the trophy for 25 achievements.
 2. **Network** lets you add sites for coverage and capacity. Above 85% load, reliability starts to suffer. A license buys finite local spectrum. Each radio uses a compatible channel across all sites. Upgrades unlock equipment tiers.

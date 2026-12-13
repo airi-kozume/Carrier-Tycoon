@@ -89,7 +89,6 @@ function go(name: string) {
     open("end");
     return;
   }
-  play(0);
   close();
   tab = name;
   window.scrollTo(0, 0);
@@ -146,7 +145,7 @@ function settings() {
    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
  })}
  <label class="import">Import save<input id="file" type="file" accept=".json,application/json"></label></div>
- <p>${protect ? "Autosave disabled." : "Progress saves automatically in this browser."} Export before changing devices or clearing site data.</p><small>Carrier Tycoon 1.1 · GPL-3.0-or-later</small>${document.getElementById("portable") ? "" : '<a href="./source.tar.gz" download>Download source code</a>'}</div>`;
+ <p>${protect ? "Autosave disabled." : "Progress saves automatically in this browser."} Export before changing devices or clearing site data.</p><small>Carrier Tycoon 1.1.1 · GPL-3.0-or-later</small>${document.getElementById("portable") ? "" : '<a href="./source.tar.gz" download>Download source code</a>'}</div>`;
 }
 function start() {
   return `<h2>New game</h2><p>January 1995 · AMPS service</p>
@@ -209,7 +208,7 @@ function body(ui: UI): string {
     case "growth":
       return `<h2>Subscribers</h2><div class="card stack"><h3>${num(total(s))} active lines</h3><div class="row">New lines <b class="good">+${num(r.adds)}</b></div><div class="row">Churn <b class="bad">−${num(r.lost)}</b></div><div class="row">Satisfaction <b>${r.satisfaction}%</b></div></div><p>Device choice, price, coverage and service reliability drive retention. Congested sites, fraud and empty shelves cost you customers every month.</p>${btn("Manage customers", () => go("Customers"), "primary wide")}`;
     case "guide":
-      return `<h2>How to play</h2><p>Press play to settle one month every three seconds. Double arrows run faster. At 12×, a year lasts about three seconds. Opening decisions or switching tabs pauses time.</p><h3>Keep calls flowing</h3><p>Build sites before peak utilization reaches 85%. Research digital voice, then deploy a radio in free spectrum. Layer data on top. Check handset compatibility before retiring voice service.</p><h3>Stay profitable</h3><p>Tap cash for loans and expenses. Check your handset shelf each year. Grow in new markets when your core business funds construction. Aim for nationwide service in nine markets or play indefinitely as a specialist.</p>${btn(
+      return `<h2>How to play</h2><p>Press play to settle one month every three seconds. Double arrows run faster. At 12×, a year lasts about three seconds. Switching game tabs keeps your speed. Opening a panel or leaving the game pauses time.</p><h3>Keep calls flowing</h3><p>Build sites before peak utilization reaches 85%. Research digital voice, then deploy a radio in free spectrum. Layer data on top. Check handset compatibility before retiring voice service.</p><h3>Stay profitable</h3><p>Tap cash for loans and expenses. Check your handset shelf each year. Grow in new markets when your core business funds construction. Aim for nationwide service in nine markets or play indefinitely as a specialist.</p>${btn(
         "Start tutorial",
         () => {
           s.tutorial = 1;

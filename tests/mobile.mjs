@@ -9,6 +9,57 @@ const browser = await chromium.launch({
     : undefined,
 });
 try {
+  // Check that switching screens neither pauses nor resets a partially elapsed month.
+  const nav = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await nav.clock.install({ time: new Date("2026-01-01T00:00:00Z") });
+  await nav.clock.pauseAt(new Date("2026-01-01T00:01:00Z"));
+  await nav.goto(
+    "http://localhost:" + server.address().port + "/carrier-tycoon/",
+  );
+  const tap = (name) =>
+    nav.getByRole("button", { name, exact: true }).click({ timeout: 2000 });
+  const selected = async (name) =>
+    assert.equal(
+      await nav
+        .getByRole("button", { name, exact: true })
+        .evaluate((b) => b.classList.contains("active")),
+      true,
+    );
+  await tap("Network");
+  await nav.clock.runFor(3100);
+  await selected("Pause");
+  for (const [speed, ms, month] of [
+    ["Play", 3000, "Feb"],
+    ["Fast forward", 850, "Mar"],
+    ["12×", 250, "Apr"],
+  ]) {
+    await tap(speed);
+    await nav.clock.runFor(ms - 1);
+    for (const tab of [
+      "Customers",
+      "Market",
+      "Research",
+      "Overview",
+      "Network",
+    ]) {
+      await tap(tab);
+      await selected(speed);
+    }
+    await nav.clock.runFor(1);
+    assert.equal(
+      await nav.getByText(month + " 1995", { exact: true }).count(),
+      1,
+    );
+  }
+  await tap("Manage network");
+  await nav.clock.runFor(4000);
+  await tap("Close");
+  await selected("Pause");
+  assert.equal(await nav.getByText("Apr 1995", { exact: true }).count(), 1);
+  await nav.close();
+  console.log(
+    "Tab navigation preserves pause, speed and elapsed time. Decisions still pause.",
+  );
   for (const [width, height] of [
     [390, 844],
     [360, 640],
