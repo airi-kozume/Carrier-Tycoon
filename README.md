@@ -47,6 +47,6 @@ With GitHub CLI authenticated, run the following from a local Git checkout with 
 gh repo create carrier-tycoon --public --source=. --remote=origin --push
 ```
 
-Select **Settings → Pages → Build and deployment → GitHub Actions** in the new repository. Run **Test, build and publish** manually if the initial deployment started before Pages was enabled. Pull requests run the tests and production build. Pushes to main also deploy. The portable game and corresponding source are available as a workflow artifact.
+Select **Settings → Pages → Build and deployment → GitHub Actions** in the new repository. Run **Test, build and publish** manually if the initial deployment started before Pages was enabled. Pull requests run the tests and production build. Once Pages is enabled, pushes to main also deploy. The portable game and corresponding source are available as a workflow artifact.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
