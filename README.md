@@ -6,7 +6,7 @@
 
 It’s January 1995. Your first analog customers are on the air. Will you build national coverage, sell roaming on rural routes, or keep a regional CDMA network running long after the last supplier quits?
 
-Carrier Tycoon is a single-player, offline-capable business game for mobile and desktop browsers. No account, ads, tracking, purchases or server simulation. Free software under **GPL-3.0-or-later**.
+Carrier Tycoon is a single-player, offline-capable business game for mobile and desktop browsers. No account, ads, tracking, purchases or server simulation. Source-available under **MITNC (MIT No Claude)**.
 
 ## Your first year
 
@@ -41,10 +41,18 @@ Visit **http://localhost:3000/**. Set PORT to change the port. Rebuild after edi
 
 ## Publish
 
-Upload the entire **dist/** folder to any static host. Keep filenames and relative paths intact. A subdirectory such as /carrier-tycoon/ works. Keep source.tar.gz available alongside the compiled game when redistributing it.
+Upload the entire **dist/** folder to any static host. Keep filenames and relative paths intact. A subdirectory such as /carrier-tycoon/ works. Retain the applicable license and third-party notices when redistributing the game.
 
 ## GitHub releases
 
 Pull requests and pushes to main run the simulation tests, production build and mobile browser suite. To publish a release, update the package version and lockfile, add release notes in `releases/vX.Y.Z.md`, then push a matching `vX.Y.Z` tag. The workflow publishes the tested offline HTML, static web ZIP and SHA-256 checksums on GitHub Releases.
+
+## License
+
+Carrier Tycoon is source-available under the **MITNC (MIT No Claude)** license. See [LICENSE](LICENSE) for the full terms, including restrictions concerning Anthropic and its systems.
+
+**Version 1.1.2 was the final GPL-3.0-or-later release.** Previously released GPL-licensed versions retain their original licensing terms. The licensing change is not retroactive.
+
+Bundled fonts and other third-party components remain subject to their respective licenses and are not relicensed under MITNC.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
