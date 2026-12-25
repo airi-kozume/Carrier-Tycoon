@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import test from "node:test";
 import assert from "node:assert/strict";
 import { newGame, tick, account } from "../lib/engine.js";

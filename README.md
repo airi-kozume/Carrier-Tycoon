@@ -6,7 +6,7 @@
 
 It’s January 1995. Your first analog customers are on the air. Will you build national coverage, sell roaming on rural routes, or keep a regional CDMA network running long after the last supplier quits?
 
-Carrier Tycoon is a single-player, offline-capable business game for mobile and desktop browsers. No account, ads, tracking, purchases or server simulation. Source-available under **MITNC (MIT No Claude)**.
+Carrier Tycoon is a single-player, offline-capable business game for mobile and desktop browsers. No account, ads, tracking, purchases or server simulation. The current source is available under [MITNC-1.0](LICENSE).
 
 ## Your first year
 
@@ -49,9 +49,9 @@ Pull requests and pushes to main run the simulation tests, production build and 
 
 ## License
 
-Carrier Tycoon is source-available under the **MITNC (MIT No Claude)** license. See [LICENSE](LICENSE) for the full terms, including restrictions concerning Anthropic and its systems.
+The original project material is source-available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Its SPDX identifier is `LicenseRef-MITNC-1.0`. When redistributing copies or substantial portions, include the license and preserve Section 2, which excludes Anthropic and the other parties defined there.
 
-**Version 1.1.2 was the final GPL-3.0-or-later release.** Previously released GPL-licensed versions retain their original licensing terms. The licensing change is not retroactive.
+**[Version 1.1.2](releases/v1.1.2.md) was the final GPL-3.0-or-later release.** Earlier releases and v1.1.2 retain their original terms. See the [license distributed with v1.1.2](https://github.com/airi-kozume/Carrier-Tycoon/blob/v1.1.2/LICENSE).
 
 Bundled fonts and other third-party components remain subject to their respective licenses and are not relicensed under MITNC.
 

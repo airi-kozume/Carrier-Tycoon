@@ -1,5 +1,5 @@
 import { specials } from "./milestones.js";
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Broad industry trends. The calendar never orders a network shutdown.
 export const headlines: Record<number, string> = {
   1995: "The airwaves open up. New PCS licenses put digital service within reach of regional carriers.",

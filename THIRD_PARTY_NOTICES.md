@@ -1,6 +1,6 @@
 # Licensing and attribution
 
-Carrier Tycoon © 2026 Carrier Tycoon contributors. The game, simulation, UI, pixel skyline, its generator, icons and handset drawings are original project material released under the GNU General Public License, version 3 or any later version. See LICENSE. The program is distributed without warranty.
+The original Carrier Tycoon code, documentation and artwork are copyright © 2026 The Shop and licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE in the source tree, LICENSE.txt in the web build, or the license text embedded in the offline HTML. Third-party components retain their respective licenses.
 
 DM Sans is copyright 2014 The DM Sans Project Authors. The unmodified Latin variable WOFF2 from @fontsource-variable/dm-sans is redistributed under the SIL Open Font License 1.1. The full notice is in FONT-LICENSE.txt and accompanies both builds.
 

@@ -1,5 +1,5 @@
 import { collection, progress } from "./milestones.js";
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 import { icon, type UI } from "./ui.js";
 import {
   achievements,

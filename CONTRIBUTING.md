@@ -1,6 +1,10 @@
 # Contributing to Carrier Tycoon
 
-Contributions to the game are licensed under GPL-3.0-or-later. Keep it playable without accounts or network requests. Provide provenance and compatible terms for any new art or fonts.
+Original contributions to Carrier Tycoon use the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Use `LicenseRef-MITNC-1.0` in SPDX headers. When sharing copies or substantial portions of the project, include the full license and preserve the restrictions in Section 2.
+
+Third-party code, fonts and artwork retain their own licenses. For new third-party material, document the source and license in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and include the required notices in both builds.
+
+Keep the game playable without accounts or network requests.
 
 ## Simulation
 

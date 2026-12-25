@@ -12,13 +12,16 @@ await cp(
   "dist/FONT-LICENSE.txt",
 );
 await cp("LICENSE", "dist/LICENSE.txt");
+await cp("THIRD_PARTY_NOTICES.md", "dist/THIRD_PARTY_NOTICES.md");
 await build({
   entryPoints: ["src/main.ts"],
   bundle: true,
   minify: true,
   sourcemap: true,
   outfile: "dist/app.js",
-  banner: { js: "/*! Carrier Tycoon | GPL-3.0-or-later */" },
+  banner: {
+    js: "/*! Carrier Tycoon | SPDX-License-Identifier: LicenseRef-MITNC-1.0 */",
+  },
 });
 execFileSync("tar", [
   "-czf",
@@ -81,6 +84,8 @@ await writeFile(
   "Carrier-Tycoon.html",
   page +
     "\n<!--\n" +
+    (await read("THIRD_PARTY_NOTICES.md")) +
+    "\n" +
     (await read("FONT-LICENSE.txt")) +
     "\n" +
     (await read("LICENSE.txt")) +
